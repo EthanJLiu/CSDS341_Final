@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0e121b" />
+  <title>Loadout Lab — Build a better setup</title>
+  <link rel="stylesheet" href="/assets/styles.css" />
+  <script src="/assets/app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><div class="brand-mark">L<span>✳</span></div><div><strong>loadout<span class="lime">lab</span></strong><small>SETUPS, SORTED.</small></div></div>
+      <div class="nav-section-label">WORKSPACE</div>
+      <nav class="sidebar-nav" aria-label="Main navigation">
+        <button class="nav-link active" data-view="discover"><span class="nav-symbol">◈</span> Discover <span class="nav-arrow">↗</span></button>
+        <button class="nav-link" data-view="mine"><span class="nav-symbol">▤</span> My loadouts</button>
+        <button class="nav-link" data-view="saved"><span class="nav-symbol">♡</span> Saved kits</button>
+        <button class="nav-link" data-view="insights"><span class="nav-symbol">▥</span> Database insights</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sidebar-card"><span class="eyebrow">THE IDEA</span><strong>Your gear. In one place.</strong><p>Curate your favorite setups, compare costs and discover what other builders use.</p><button id="sidebarCreate" class="btn btn-lime btn-block">＋ Create loadout</button></div>
+        <div class="sidebar-footer"><span class="status-dot"></span> CSDS 341 · Database project</div>
+      </div>
+    </aside>
+    <div class="main-panel">
+      <header class="topbar">
+        <button id="mobileNav" class="icon-button menu-btn" aria-label="Toggle navigation">☰</button>
+        <div class="topbar-title"><span class="breadcrumb-root">Workspace</span><span class="slash">/</span><strong id="breadcrumb">Discover</strong></div>
+        <div class="topbar-right"><div class="search-box"><span>⌕</span><input id="globalSearch" type="search" placeholder="Search loadouts, creators..." aria-label="Search loadouts"/><kbd>/</kbd></div>
+          <button id="createBtn" class="btn btn-lime top-create">＋ New loadout</button>
+          <div class="account-wrap"><button id="accountBtn" class="avatar-button" aria-label="Account menu"><span id="avatarText">↗</span></button><div id="accountPop" class="account-pop hidden"></div></div>
+        </div>
+      </header>
+      <main id="mainContent" class="content" aria-live="polite"><div class="loading-message">Loading the collection…</div></main>
+      <footer class="main-footer"><span>LOADOUT LAB © 2026</span><span>Built for CSDS 341 · PostgreSQL + SQL recommendations</span></footer>
+    </div>
+  </div>
+  <dialog id="detailDialog" class="modal large-modal"><div id="detailContent"></div></dialog>
+  <dialog id="editorDialog" class="modal editor-modal"><div id="editorContent"></div></dialog>
+  <dialog id="authDialog" class="modal auth-modal"><div id="authContent"></div></dialog>
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+</body>
+</html>

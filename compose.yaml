@@ -1,0 +1,34 @@
+name: loadout-lab-341
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: loadout_lab
+      POSTGRES_USER: loadout
+      POSTGRES_PASSWORD: local_demo_change_me
+    ports:
+      - "127.0.0.1:5433:5432"  # deliberately avoids original Loadouts port 5432
+    volumes:
+      - loadout_lab_341_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U loadout -d loadout_lab"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  web:
+    build: .
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql+psycopg://loadout:local_demo_change_me@db:5432/loadout_lab
+      SESSION_SECRET: local-dev-secret-replace-before-deployment
+      COOKIE_SECURE: "false"  # local HTTP only; set true behind HTTPS in deployment
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - ./evaluation:/app/evaluation
+volumes:
+  loadout_lab_341_pgdata:
