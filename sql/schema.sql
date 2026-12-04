@@ -88,6 +88,9 @@ CREATE TABLE reviews (
 	FOREIGN KEY(loadout_id) REFERENCES loadouts (id) ON DELETE CASCADE
 );
 
-CREATE INDEX idx_loadouts_public_category_recent ON loadouts (category_id, created_at DESC) WHERE visibility = 'public';
+CREATE INDEX idx_loadouts_public_category_recent 
+	ON loadouts (category_id, created_at DESC) 
+	WHERE visibility = 'public';
+	
 CREATE INDEX idx_products_category_price ON products (category_id, price_cents);
 CREATE INDEX idx_loadout_items_product ON loadout_items (product_id);
